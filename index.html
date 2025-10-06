@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Engineering Certification Roadmap</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <h1 class="header__title">Software Engineering Certification Roadmap</h1>
+                <div class="header__progress">
+                    <div class="progress-summary">
+                        <span class="progress-text">Overall Progress</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="overallProgress"></div>
+                        </div>
+                        <span class="progress-percentage" id="progressPercentage">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar__nav">
+                <button class="nav-item active" data-view="dashboard">
+                    📊 Dashboard
+                </button>
+                <button class="nav-item" data-view="projects">
+                    🛠️ Projects
+                </button>
+                <button class="nav-item" data-view="resources">
+                    📚 Resources
+                </button>
+                <button class="nav-item" data-view="certifications">
+                    🏆 Certifications
+                </button>
+                <button class="nav-item" data-view="analytics">
+                    📈 Analytics
+                </button>
+            </nav>
+
+            <!-- Filters -->
+            <div class="sidebar__filters">
+                <h3>Filters</h3>
+                
+                <div class="filter-group">
+                    <label class="form-label">Difficulty Level</label>
+                    <select class="form-control" id="difficultyFilter">
+                        <option value="">All Levels</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                        <option value="Expert">Expert</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="form-label">Progress Status</label>
+                    <select class="form-control" id="progressFilter">
+                        <option value="">All Status</option>
+                        <option value="not-started">Not Started</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="form-label">Time Commitment</label>
+                    <select class="form-control" id="timeFilter">
+                        <option value="">All Duration</option>
+                        <option value="short">Under 30 hours</option>
+                        <option value="medium">30-50 hours</option>
+                        <option value="long">Over 50 hours</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="form-label">Search</label>
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search sections...">
+                </div>
+
+                <button class="btn btn--secondary btn--full-width" id="clearFilters">
+                    Clear Filters
+                </button>
+            </div>
+
+            <!-- Learning Paths -->
+            <div class="sidebar__paths">
+                <h3>Learning Paths</h3>
+                <div class="learning-paths" id="learningPaths">
+                    <!-- Learning paths will be populated by JavaScript -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div class="view active" id="dashboardView">
+                <div class="view-header">
+                    <h2>Learning Roadmap</h2>
+                    <p>Track your progress through 30 comprehensive sections covering everything you need to become a certified software engineer.</p>
+                </div>
+                
+                <div class="sections-grid" id="sectionsGrid">
+                    <!-- Section cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Projects View -->
+            <div class="view" id="projectsView">
+                <div class="view-header">
+                    <h2>Projects Gallery</h2>
+                    <p>Hands-on coding projects to reinforce your learning in each section.</p>
+                </div>
+                <div class="projects-content" id="projectsContent">
+                    <!-- Projects will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Resources View -->
+            <div class="view" id="resourcesView">
+                <div class="view-header">
+                    <h2>Resources Library</h2>
+                    <p>Curated learning resources including courses, books, and tutorials.</p>
+                </div>
+                <div class="resources-content" id="resourcesContent">
+                    <!-- Resources will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Certifications View -->
+            <div class="view" id="certificationsView">
+                <div class="view-header">
+                    <h2>Certifications Overview</h2>
+                    <p>Professional certifications and their alignment with the roadmap sections.</p>
+                </div>
+                <div class="certifications-content" id="certificationsContent">
+                    <!-- Certifications will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Analytics View -->
+            <div class="view" id="analyticsView">
+                <div class="view-header">
+                    <h2>Progress Analytics</h2>
+                    <p>Visual insights into your learning progress and achievements.</p>
+                </div>
+                <div class="analytics-content">
+                    <div class="analytics-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Progress by Difficulty</h3>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="difficultyChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Learning Path Progress</h3>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="pathChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Time Investment</h3>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="timeChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Completion Stats</h3>
+                                <div class="stats-grid">
+                                    <div class="stat-item">
+                                        <div class="stat-number" id="completedSections">0</div>
+                                        <div class="stat-label">Completed Sections</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number" id="inProgressSections">0</div>
+                                        <div class="stat-label">In Progress</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number" id="totalHours">0</div>
+                                        <div class="stat-label">Hours Completed</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number" id="completedTopics">0</div>
+                                        <div class="stat-label">Topics Mastered</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Section Detail Modal -->
+    <div class="modal hidden" id="sectionModal">
+        <div class="modal__backdrop" id="modalBackdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2 id="modalTitle"></h2>
+                <button class="modal__close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal__body" id="modalBody">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
